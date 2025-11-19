@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>To-Do Web App — SkillCraft Task 04</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>To-Do</h1>
+        <p class="muted">Add, edit, schedule and complete your tasks</p>
+      </header>
+
+      <section class="task-creator" aria-labelledby="creator-heading">
+        <h2 id="creator-heading" class="visually-hidden">Create a task</h2>
+
+        <form id="taskForm" class="form" autocomplete="off">
+          <input
+            id="taskTitle"
+            name="title"
+            type="text"
+            placeholder="Add new task (required)"
+            required
+          />
+          <input id="taskDate" name="date" type="date" />
+          <input id="taskTime" name="time" type="time" />
+          <input
+            id="taskNote"
+            name="note"
+            type="text"
+            placeholder="Note (optional)"
+          />
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Add Task</button>
+            <button
+              type="button"
+              id="clearAll"
+              class="btn danger"
+              title="Delete all tasks"
+            >
+              Clear All
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="controls" aria-label="task controls">
+        <div class="left-controls">
+          <label class="small"
+            >Filter:
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+
+          <label class="small"
+            >Sort:
+            <select id="sort">
+              <option value="created">Created</option>
+              <option value="due">Due Date</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="right-controls">
+          <input id="search" type="search" placeholder="Search tasks..." />
+        </div>
+      </section>
+
+      <section class="task-list" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading" class="visually-hidden">Tasks</h2>
+        <ul id="tasks" class="tasks" aria-live="polite"></ul>
+        <div id="empty" class="muted">No tasks yet — add one above.</div>
+      </section>
+
+      <footer class="footer">
+        <small>Built with HTML • CSS • JS — SkillCraft Task 04</small>
+      </footer>
+    </main>
+
+    <template id="task-template">
+      <li class="task">
+        <label class="checkbox">
+          <input type="checkbox" class="toggle-complete" />
+          <span class="checkmark" aria-hidden="true"></span>
+        </label>
+
+        <div class="task-main">
+          <div class="task-head">
+            <div
+              class="task-title"
+              contenteditable="false"
+              aria-label="Task title"
+            ></div>
+            <div class="task-meta">
+              <time class="task-due" datetime="" aria-label="Due date"></time>
+              <button class="btn-icon edit" title="Edit task">✎</button>
+              <button class="btn-icon delete" title="Delete task">🗑</button>
+            </div>
+          </div>
+          <div
+            class="task-note muted"
+            contenteditable="false"
+            aria-label="Task note"
+          ></div>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+s
